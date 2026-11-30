@@ -1,0 +1,13 @@
+interface:
+  display_name: 英语小课堂制作
+  short_description: 从63份双语知识库出发，先规划后生图，制作全新故事与版式，检查后交付26页以内PDF。
+  default_prompt: 使用 $make-english-classroom 制作第09个主题的新一期英语小课堂，自行完成排版、插画、检查并交付不超过26页的双语PDF。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

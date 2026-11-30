@@ -1,0 +1,1138 @@
+{
+  "source_pdf": "libfile_835da7838a188191a0889bbe21ef52ed",
+  "source_inventory": "libfile_c968476c1da481919682364017ce1248",
+  "topics": [
+    {
+      "id": "01",
+      "title_en": "Sentence Structure and Word Order",
+      "title_cn": "基本句型、词性分工与语序",
+      "scope_cn": "主语、谓语、宾语与补语如何配合；认识词性是为了搭句子，不另把每一种词性凑成一期。",
+      "pitfall_cn": "主语或谓语遗漏；按中文顺序逐字拼句。观察 She likes music. 与 She is happy. 的结构差别。",
+      "priority": "通用核心",
+      "path": "references/knowledge/01-sentence-structure-and-word-order.md",
+      "rule_ids": [
+        "01-R01",
+        "01-R02",
+        "01-R03",
+        "01-R04",
+        "01-R05",
+        "01-R06"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "02",
+      "title_en": "The Verb Be",
+      "title_cn": "be 动词：身份、状态与位置",
+      "scope_cn": "am/is/are、was/were；肯否问与缩写；be 和实义动词的分工。进行时与被动中的助动用法由对应主题说明。",
+      "pitfall_cn": "I am agree → I agree；She happy → She is happy。不能记成“英文每句都要加 be”。",
+      "priority": "通用核心 · ★",
+      "path": "references/knowledge/02-the-verb-be.md",
+      "rule_ids": [
+        "02-R01",
+        "02-R02",
+        "02-R03",
+        "02-R04",
+        "02-R05",
+        "02-R06",
+        "02-R07"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "03",
+      "title_en": "Have and There Is / There Are",
+      "title_cn": "英语里的“有”：have 与 there be",
+      "scope_cn": "拥有、关系与某处存在；have/has/had、have got 及 there is/are/was/were，整合为一个主题。",
+      "pitfall_cn": "There have two bags → There are two bags；“我有”与“这里有”结构不同。完成时中的 have 另见 21。",
+      "priority": "通用核心 · ★",
+      "path": "references/knowledge/03-have-and-there-is-there-are.md",
+      "rule_ids": [
+        "03-R01",
+        "03-R02",
+        "03-R03",
+        "03-R04",
+        "03-R05",
+        "03-R06"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "04",
+      "title_en": "Subject-Verb Agreement",
+      "title_cn": "主谓一致：找对真正的主语",
+      "scope_cn": "主语中心词、数量和人称；each/every、并列主语、数量短语等。一般现在时的日常句型不在此重复主讲。",
+      "pitfall_cn": "The box of pens is ...，不因紧邻 pens 而选 are；避免把 everyone 当复数。集合名词说明语境及英美差异。",
+      "priority": "通用核心 · ★",
+      "path": "references/knowledge/04-subject-verb-agreement.md",
+      "rule_ids": [
+        "04-R01",
+        "04-R02",
+        "04-R03",
+        "04-R04",
+        "04-R05",
+        "04-R06",
+        "04-R07"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "05",
+      "title_en": "Question Forms",
+      "title_cn": "问句怎么组成",
+      "scope_cn": "一般疑问、WH 问句、主语问句；be/do/does/did 与情态动词；问词选择、语序及回答目标。",
+      "pitfall_cn": "Does she likes ...? → Does she like ...?；Who called? 不机械加 did。间接问句见 50。",
+      "priority": "通用核心 · ★",
+      "path": "references/knowledge/05-question-forms.md",
+      "rule_ids": [
+        "05-R01",
+        "05-R02",
+        "05-R03",
+        "05-R04",
+        "05-R05",
+        "05-R06",
+        "05-R07"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "06",
+      "title_en": "Negative Sentences",
+      "title_cn": "否定表达与否定范围",
+      "scope_cn": "not/no/never、否定助动词、否定词范围、标准英语中的双重否定。不同动词的肯否问形式不再各拆一期。",
+      "pitfall_cn": "I don't know nothing → I don't know anything；not all 不等于 none；I don't think ... 的自然表达。",
+      "priority": "通用核心 · ★",
+      "path": "references/knowledge/06-negative-sentences.md",
+      "rule_ids": [
+        "06-R01",
+        "06-R02",
+        "06-R03",
+        "06-R04",
+        "06-R05",
+        "06-R06",
+        "06-R07"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "07",
+      "title_en": "Singular and Plural Nouns",
+      "title_cn": "名词单复数",
+      "scope_cn": "规则与不规则复数、单复同形及常见形式陷阱；复数拼写整合在本主题。",
+      "pitfall_cn": "two child → two children；many informations 的问题还涉及可数性，不只补 s。",
+      "priority": "通用核心 · ★",
+      "path": "references/knowledge/07-singular-and-plural-nouns.md",
+      "rule_ids": [
+        "07-R01",
+        "07-R02",
+        "07-R03",
+        "07-R04",
+        "07-R05",
+        "07-R06",
+        "07-R07"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "08",
+      "title_en": "Countable and Uncountable Nouns",
+      "title_cn": "可数、不可数与计量",
+      "scope_cn": "可数性、单位表达、同词不同含义时的可数性变化；不把“液体都不可数”当绝对口诀。",
+      "pitfall_cn": "an advice → a piece of advice；homework/information 通常不可数；two coffees 可指两杯。",
+      "priority": "通用核心 · ★",
+      "path": "references/knowledge/08-countable-and-uncountable-nouns.md",
+      "rule_ids": [
+        "08-R01",
+        "08-R02",
+        "08-R03",
+        "08-R04",
+        "08-R05",
+        "08-R06",
+        "08-R07"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "09",
+      "title_en": "Articles: A, An, The and No Article",
+      "title_cn": "冠词 a/an/the 与零冠词",
+      "scope_cn": "按发音选 a/an；泛指、特指、首次与再次提及、类别及常见零冠词情形，合为一个主题。",
+      "pitfall_cn": "an university → a university；a hour → an hour；不能把“第一次 a、第二次 the”当全部规则。",
+      "priority": "通用核心 · ★",
+      "path": "references/knowledge/09-articles-a-an-the-and-no-article.md",
+      "rule_ids": [
+        "09-R01",
+        "09-R02",
+        "09-R03",
+        "09-R04",
+        "09-R05",
+        "09-R06",
+        "09-R07"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "10",
+      "title_en": "Personal Pronouns",
+      "title_cn": "人称代词：主格、宾格与指代",
+      "scope_cn": "I/me、he/him、she/her、we/us、they/them；句中角色与指代清楚。物主形式见 11。",
+      "pitfall_cn": "She helped I → She helped me；避免一个 it/they 对应多个不清楚的对象。",
+      "priority": "通用核心 · ★",
+      "path": "references/knowledge/10-personal-pronouns.md",
+      "rule_ids": [
+        "10-R01",
+        "10-R02",
+        "10-R03",
+        "10-R04",
+        "10-R05",
+        "10-R06"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "11",
+      "title_en": "Possession and Possessives",
+      "title_cn": "所属关系：my/mine、所有格与 of",
+      "scope_cn": "物主限定词、物主代词、名词 's/s'、共同或分别拥有；整合说明“是谁的”。",
+      "pitfall_cn": "This is mine book → This is my book；This book is mine；children's 不写 childrens'。标点通则见 62。",
+      "priority": "通用核心 · ★",
+      "path": "references/knowledge/11-possession-and-possessives.md",
+      "rule_ids": [
+        "11-R01",
+        "11-R02",
+        "11-R03",
+        "11-R04",
+        "11-R05",
+        "11-R06",
+        "11-R07"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "12",
+      "title_en": "Reflexive and Reciprocal Pronouns",
+      "title_cn": "自己与彼此：反身及相互代词",
+      "scope_cn": "myself/yourself 等与 each other/one another；强调、反身动作及 by oneself。",
+      "pitfall_cn": "Please contact myself → Please contact me（普通宾语）；teach oneself 与 teach each other 意义不同。",
+      "priority": "通用核心",
+      "path": "references/knowledge/12-reflexive-and-reciprocal-pronouns.md",
+      "rule_ids": [
+        "12-R01",
+        "12-R02",
+        "12-R03",
+        "12-R04",
+        "12-R05",
+        "12-R06"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "13",
+      "title_en": "Demonstratives",
+      "title_cn": "指这个还是那个：指示词",
+      "scope_cn": "this/that/these/those 的数、距离、语境指代与对话使用；不只限物理远近。",
+      "pitfall_cn": "these kind of ... → this kind of ... 或 these kinds of ...；电话和介绍场景按语境选择。",
+      "priority": "通用核心",
+      "path": "references/knowledge/13-demonstratives.md",
+      "rule_ids": [
+        "13-R01",
+        "13-R02",
+        "13-R03",
+        "13-R04",
+        "13-R05"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "14",
+      "title_en": "Some, Any, No and Related Pronouns",
+      "title_cn": "some/any/no 与不定代词",
+      "scope_cn": "some/any/no 及 someone/anyone/nothing 等；肯否问中的意义、邀请请求与自由选择。",
+      "pitfall_cn": "不能背成“问句只用 any”：Would you like some ...?；any 可用于肯定句表示任意。",
+      "priority": "通用核心 · ★",
+      "path": "references/knowledge/14-some-any-no-and-related-pronouns.md",
+      "rule_ids": [
+        "14-R01",
+        "14-R02",
+        "14-R03",
+        "14-R04",
+        "14-R05",
+        "14-R06"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "15",
+      "title_en": "Quantifiers and Amounts",
+      "title_cn": "数量多少：much/many、few/little 等",
+      "scope_cn": "a lot of、much/many、a few/few、a little/little、how much/how many 及数的概念。",
+      "pitfall_cn": "few 与 a few 态度不同；much people → many people；hundreds of 与 two hundred。分配范围见 16。",
+      "priority": "通用核心 · ★",
+      "path": "references/knowledge/15-quantifiers-and-amounts.md",
+      "rule_ids": [
+        "15-R01",
+        "15-R02",
+        "15-R03",
+        "15-R04",
+        "15-R05",
+        "15-R06"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "16",
+      "title_en": "All, Both, Each, Every, Either and Neither",
+      "title_cn": "全部、每个、两者和两选一",
+      "scope_cn": "all/both/each/every/either/neither/none；范围、个体与整体、限定词及代词用法。",
+      "pitfall_cn": "every students → every student；both 不表示三者；neither 的“两个都不”不同于 not both。",
+      "priority": "通用核心",
+      "path": "references/knowledge/16-all-both-each-every-either-and-neither.md",
+      "rule_ids": [
+        "16-R01",
+        "16-R02",
+        "16-R03",
+        "16-R04",
+        "16-R05",
+        "16-R06"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "17",
+      "title_en": "Present Simple",
+      "title_cn": "一般现在时",
+      "scope_cn": "习惯、规律、事实与状态；第三人称、肯否问及时间标记；对比正在发生的动作。",
+      "pitfall_cn": "She go every day → She goes every day；不要把“现在”全部翻成进行时。主谓一致复杂情况见 04。",
+      "priority": "通用核心 · ★",
+      "path": "references/knowledge/17-present-simple.md",
+      "rule_ids": [
+        "17-R01",
+        "17-R02",
+        "17-R03",
+        "17-R04",
+        "17-R05",
+        "17-R06"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "18",
+      "title_en": "Present Continuous",
+      "title_cn": "现在进行时",
+      "scope_cn": "be + -ing；眼前及当前阶段动作、状态动词的常见限制；与一般现在时对照并含肯否问。",
+      "pitfall_cn": "He playing → He is playing；I am knowing ... 通常不用于表达“我知道”。将来安排见 24。",
+      "priority": "通用核心 · ★",
+      "path": "references/knowledge/18-present-continuous.md",
+      "rule_ids": [
+        "18-R01",
+        "18-R02",
+        "18-R03",
+        "18-R04",
+        "18-R05",
+        "18-R06",
+        "18-R07",
+        "18-R08",
+        "18-R09",
+        "18-R10",
+        "18-R11"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "19",
+      "title_en": "Past Simple",
+      "title_cn": "一般过去时",
+      "scope_cn": "已结束的过去事件与状态、规则及不规则过去式、did 后原形；包含必要拼写规律。",
+      "pitfall_cn": "Did you went ...? → Did you go ...?；yesterday 与动作完成的语境相配，不只看提示词。",
+      "priority": "通用核心 · ★",
+      "path": "references/knowledge/19-past-simple.md",
+      "rule_ids": [
+        "19-R01",
+        "19-R02",
+        "19-R03",
+        "19-R04",
+        "19-R05",
+        "19-R06"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "20",
+      "title_en": "Past Continuous",
+      "title_cn": "过去进行时",
+      "scope_cn": "过去某时正在发生、背景与被打断；与一般过去时及 when/while 在叙事中的配合。",
+      "pitfall_cn": "When I was walking, I saw ...；不能把两个过去动作一律都变成 was/were + -ing。",
+      "priority": "通用核心",
+      "path": "references/knowledge/20-past-continuous.md",
+      "rule_ids": [
+        "20-R01",
+        "20-R02",
+        "20-R03",
+        "20-R04",
+        "20-R05",
+        "20-R06"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "21",
+      "title_en": "Present Perfect",
+      "title_cn": "现在完成时",
+      "scope_cn": "经历、变化、结果及延续到现在；have/has + 过去分词；对比一般过去，整合 since/for、already/yet、been/gone。",
+      "pitfall_cn": "I have seen her yesterday → I saw her yesterday；gone 与 been 的返回含义不同；不能只靠“已经”选时态。",
+      "priority": "通用核心 · ★",
+      "path": "references/knowledge/21-present-perfect.md",
+      "rule_ids": [
+        "21-R01",
+        "21-R02",
+        "21-R03",
+        "21-R04",
+        "21-R05",
+        "21-R06",
+        "21-R07",
+        "21-R08"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "22",
+      "title_en": "Present Perfect Continuous",
+      "title_cn": "现在完成进行时",
+      "scope_cn": "过去开始、持续到现在或近期活动痕迹；与现在完成时的结果/过程及状态动词限制对照。",
+      "pitfall_cn": "I've been reading ... 强调过程；不能把所有 have been 都判断为完成进行时。",
+      "priority": "进阶延伸",
+      "path": "references/knowledge/22-present-perfect-continuous.md",
+      "rule_ids": [
+        "22-R01",
+        "22-R02",
+        "22-R03",
+        "22-R04",
+        "22-R05"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "23",
+      "title_en": "Past Perfect",
+      "title_cn": "过去完成时与过去之前",
+      "scope_cn": "had + 过去分词建立过去参照点之前的关系；过去完成进行时作同主题延伸，不另计一期。",
+      "pitfall_cn": "过去叙述不是每句都用 had；先说明参照点，再决定是否需要强调“更早”。",
+      "priority": "进阶延伸",
+      "path": "references/knowledge/23-past-perfect.md",
+      "rule_ids": [
+        "23-R01",
+        "23-R02",
+        "23-R03",
+        "23-R04",
+        "23-R05"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "24",
+      "title_en": "Future Forms",
+      "title_cn": "将来怎么说：will、going to 与现在形式",
+      "scope_cn": "决定、计划、预测、安排和时间表；will、be going to、现在进行/一般现在表将来一起比较。",
+      "pitfall_cn": "不能按“明天就用 will”选句型；时间/条件从句通常不用 will 表普通将来意义，见 46、48。",
+      "priority": "通用核心",
+      "path": "references/knowledge/24-future-forms.md",
+      "rule_ids": [
+        "24-R01",
+        "24-R02",
+        "24-R03",
+        "24-R04",
+        "24-R05",
+        "24-R06",
+        "24-R07"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "25",
+      "title_en": "Future Continuous and Future Perfect",
+      "title_cn": "将来某时的进展与完成",
+      "scope_cn": "将来进行与将来完成；区分未来参照时刻的“正在做”和“已经完成”，必要时简介完成进行。",
+      "pitfall_cn": "By next Friday, I'll have finished ...；不能将 have finished 误解为过去。与 24 的计划选择目标不同。",
+      "priority": "进阶延伸",
+      "path": "references/knowledge/25-future-continuous-and-future-perfect.md",
+      "rule_ids": [
+        "25-R01",
+        "25-R02",
+        "25-R03",
+        "25-R04",
+        "25-R05"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "26",
+      "title_en": "Past Habits and Being Used To",
+      "title_cn": "以前习惯与现在习惯了",
+      "scope_cn": "used to、would 表过去习惯；be/get used to + 名词/-ing，含状态与动作限制。",
+      "pitfall_cn": "I'm used to get up ... → I'm used to getting up ...；I used to ... 不等于我现在习惯。",
+      "priority": "进阶延伸",
+      "path": "references/knowledge/26-past-habits-and-being-used-to.md",
+      "rule_ids": [
+        "26-R01",
+        "26-R02",
+        "26-R03",
+        "26-R04",
+        "26-R05"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "27",
+      "title_en": "Adjectives and Adverbs",
+      "title_cn": "形容词还是副词",
+      "scope_cn": "修饰人事物或动作的区别、位置与常见特殊形式；系动词后的形容词；hard/hardly 等必要反例。",
+      "pitfall_cn": "She sings beautiful → beautifully；The soup tastes good，不机械改成 well。",
+      "priority": "通用核心 · ★",
+      "path": "references/knowledge/27-adjectives-and-adverbs.md",
+      "rule_ids": [
+        "27-R01",
+        "27-R02",
+        "27-R03",
+        "27-R04",
+        "27-R05"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "28",
+      "title_en": "Adjectives Ending in -ed and -ing",
+      "title_cn": "-ed 与 -ing 形容词",
+      "scope_cn": "感受者的状态与引发感受的特征；不使用“人 ed、物 ing”的绝对口诀。",
+      "pitfall_cn": "I am boring 与 I am bored 意义不同；人也可以 interesting，事情也可能 unexpected。",
+      "priority": "通用核心 · ★",
+      "path": "references/knowledge/28-adjectives-ending-in-ed-and-ing.md",
+      "rule_ids": [
+        "28-R01",
+        "28-R02",
+        "28-R03",
+        "28-R04",
+        "28-R05"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "29",
+      "title_en": "Comparatives and Superlatives",
+      "title_cn": "比较级、最高级与同级比较",
+      "scope_cn": "-er/-est、more/most、不规则、than、as ... as 及修饰比较程度，合为一份。",
+      "pitfall_cn": "more easier → easier；as tall than → as tall as；避免把不相称对象直接比较。",
+      "priority": "通用核心 · ★",
+      "path": "references/knowledge/29-comparatives-and-superlatives.md",
+      "rule_ids": [
+        "29-R01",
+        "29-R02",
+        "29-R03",
+        "29-R04",
+        "29-R05",
+        "29-R06"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "30",
+      "title_en": "Degree: Very, Too, Enough, So and Such",
+      "title_cn": "程度表达：very、too、enough、so、such",
+      "scope_cn": "程度、过量、是否达到要求；too/enough 的位置及 so/such 的结构。",
+      "pitfall_cn": "enough tall → tall enough；too good 不总能代替 very good；such a ... 与 so + 形容词。",
+      "priority": "通用核心 · ★",
+      "path": "references/knowledge/30-degree-very-too-enough-so-and-such.md",
+      "rule_ids": [
+        "30-R01",
+        "30-R02",
+        "30-R03",
+        "30-R04",
+        "30-R05"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "31",
+      "title_en": "Frequency and Adverb Position",
+      "title_cn": "频率与频率副词位置",
+      "scope_cn": "always/usually/often/sometimes/never；频率短语、how often 与句中位置。",
+      "pitfall_cn": "She always is late → 中性表达通常为 She is always late；强调语境可改变位置，不教成绝对禁令。",
+      "priority": "通用核心",
+      "path": "references/knowledge/31-frequency-and-adverb-position.md",
+      "rule_ids": [
+        "31-R01",
+        "31-R02",
+        "31-R03",
+        "31-R04",
+        "31-R05"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "32",
+      "title_en": "Adjective Order and Noun Modifiers",
+      "title_cn": "多个修饰语如何排序",
+      "scope_cn": "多个形容词顺序、名词作修饰语与复合描述；数词连字符形容词。",
+      "pitfall_cn": "a five-years-old boy → a five-year-old boy；按自然修饰关系组织，不只背长串顺序表。",
+      "priority": "进阶延伸",
+      "path": "references/knowledge/32-adjective-order-and-noun-modifiers.md",
+      "rule_ids": [
+        "32-R01",
+        "32-R02",
+        "32-R03",
+        "32-R04",
+        "32-R05"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "33",
+      "title_en": "Prepositions of Place and Movement",
+      "title_cn": "地点、位置与移动介词",
+      "scope_cn": "in/on/at、to/into/onto、between/among、across/through 等；静态位置与路径整合。",
+      "pitfall_cn": "arrive in/at 与 get to 按搭配选择；进入与在里面不同。这里主讲空间意义，不重复固定搭配清单。",
+      "priority": "通用核心",
+      "path": "references/knowledge/33-prepositions-of-place-and-movement.md",
+      "rule_ids": [
+        "33-R01",
+        "33-R02",
+        "33-R03",
+        "33-R04",
+        "33-R05",
+        "33-R06"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "34",
+      "title_en": "Prepositions of Time",
+      "title_cn": "时间介词与时间短语",
+      "scope_cn": "at/in/on、by/until、during/for、since；日期时刻及 last/next/this 等短语的零介词。",
+      "pitfall_cn": "in Monday → on Monday；on next week → next week；by 是截止前，until 是持续到。完成时关联见 21。",
+      "priority": "通用核心 · ★",
+      "path": "references/knowledge/34-prepositions-of-time.md",
+      "rule_ids": [
+        "34-R01",
+        "34-R02",
+        "34-R03",
+        "34-R04",
+        "34-R05",
+        "34-R06"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "35",
+      "title_en": "Preposition Patterns",
+      "title_cn": "动词、形容词、名词的固定介词搭配",
+      "scope_cn": "listen to、depend on、interested in、reason for 等按词块学习；该带与不该带介词。",
+      "pitfall_cn": "discuss about the plan → discuss the plan；married to、good at 不能按中文统一选介词。空间/时间意义见 33、34。",
+      "priority": "通用核心 · ★",
+      "path": "references/knowledge/35-preposition-patterns.md",
+      "rule_ids": [
+        "35-R01",
+        "35-R02",
+        "35-R03",
+        "35-R04",
+        "35-R05",
+        "35-R06"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "36",
+      "title_en": "Phrasal Verbs",
+      "title_cn": "短语动词：意思、宾语与可分性",
+      "scope_cn": "常用 phrasal verbs 的意义及及物/不及物、可分/不可分；以代表性词块讲机制，不无限扩成词表。",
+      "pitfall_cn": "turn it off，不是 turn off it；look after her 不按可分短语动词类推。",
+      "priority": "进阶延伸",
+      "path": "references/knowledge/36-phrasal-verbs.md",
+      "rule_ids": [
+        "36-R01",
+        "36-R02",
+        "36-R03",
+        "36-R04",
+        "36-R05"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "37",
+      "title_en": "Gerunds and Infinitives",
+      "title_cn": "动词后接 -ing 还是 to do",
+      "scope_cn": "动名词、不定式、常见动词搭配、介词后 -ing；stop/remember/try 等接法改变意义。",
+      "pitfall_cn": "enjoy to swim → enjoy swimming；stop talking 与 stop to talk 不同。表目的见 47，使役结构见 40。",
+      "priority": "通用核心 · ★",
+      "path": "references/knowledge/37-gerunds-and-infinitives.md",
+      "rule_ids": [
+        "37-R01",
+        "37-R02",
+        "37-R03",
+        "37-R04",
+        "37-R05",
+        "37-R06",
+        "37-R07"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "38",
+      "title_en": "Verb Objects and Complements",
+      "title_cn": "动词需要什么宾语",
+      "scope_cn": "及物/不及物、双宾语与 to/for、宾补的基本结构；用典型动词说明，不另按每个动词拆期。",
+      "pitfall_cn": "explain me the rule → explain the rule to me；give me a pen 与 give a pen to me。具体“说”类词义见 57。",
+      "priority": "通用核心 · ★",
+      "path": "references/knowledge/38-verb-objects-and-complements.md",
+      "rule_ids": [
+        "38-R01",
+        "38-R02",
+        "38-R03",
+        "38-R04",
+        "38-R05"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "39",
+      "title_en": "Active and Passive Voice",
+      "title_cn": "主动与被动语态",
+      "scope_cn": "焦点、be + 过去分词、适用动词、常用时态及 by；正式表达中的必要延伸。",
+      "pitfall_cn": "The bag was steal → was stolen；不是所有动词都能被动；不要只把主动句机械倒序。",
+      "priority": "通用核心",
+      "path": "references/knowledge/39-active-and-passive-voice.md",
+      "rule_ids": [
+        "39-R01",
+        "39-R02",
+        "39-R03",
+        "39-R04",
+        "39-R05",
+        "39-R06",
+        "39-R07"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "40",
+      "title_en": "Causative Structures",
+      "title_cn": "让别人做／请人处理：使役结构",
+      "scope_cn": "make/let/have/get 的补语结构；have/get something done 与执行者关系。",
+      "pitfall_cn": "let him to go → let him go；get him to help；I had my phone repaired 不表示自己修。",
+      "priority": "进阶延伸",
+      "path": "references/knowledge/40-causative-structures.md",
+      "rule_ids": [
+        "40-R01",
+        "40-R02",
+        "40-R03",
+        "40-R04",
+        "40-R05"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "41",
+      "title_en": "Ability",
+      "title_cn": "能力：can、could、be able to",
+      "scope_cn": "现在、过去、未来能力；一般能力与某次成功、managed to；情态后原形。",
+      "pitfall_cn": "She can sings → She can sing；过去某次做成的事与一般过去能力要结合语境。",
+      "priority": "通用核心",
+      "path": "references/knowledge/41-ability.md",
+      "rule_ids": [
+        "41-R01",
+        "41-R02",
+        "41-R03",
+        "41-R04",
+        "41-R05"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "42",
+      "title_en": "Requests, Permission and Offers",
+      "title_cn": "请求、许可与主动帮忙",
+      "scope_cn": "can/could/may/would 的功能与礼貌程度；借物、请求行动、提出帮助及自然回应。",
+      "pitfall_cn": "Can you ...? 与 Can I ...? 主体不同；回答 Could you ...? 不必机械使用 could。偏好表达见 56。",
+      "priority": "通用核心",
+      "path": "references/knowledge/42-requests-permission-and-offers.md",
+      "rule_ids": [
+        "42-R01",
+        "42-R02",
+        "42-R03",
+        "42-R04",
+        "42-R05"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "43",
+      "title_en": "Obligation, Prohibition and Advice",
+      "title_cn": "义务、禁止、需要与建议",
+      "scope_cn": "must/have to/need to、mustn't/don't have to、should/ought to/had better；语气及否定意义。",
+      "pitfall_cn": "You mustn't go 不等于 You don't have to go；should 后原形；不同“需要”结构不能混接。",
+      "priority": "通用核心 · ★",
+      "path": "references/knowledge/43-obligation-prohibition-and-advice.md",
+      "rule_ids": [
+        "43-R01",
+        "43-R02",
+        "43-R03",
+        "43-R04",
+        "43-R05",
+        "43-R06"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "44",
+      "title_en": "Possibility and Deduction",
+      "title_cn": "可能与推测：情态动词表达把握",
+      "scope_cn": "may/might/could、must/can't 表推断；现在与过去推测及 modal + have + 过去分词。",
+      "pitfall_cn": "He must be ... 是推断，不一定是命令；can't have done 与 didn't have to do 不同。",
+      "priority": "进阶延伸",
+      "path": "references/knowledge/44-possibility-and-deduction.md",
+      "rule_ids": [
+        "44-R01",
+        "44-R02",
+        "44-R03",
+        "44-R04",
+        "44-R05",
+        "44-R06"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "45",
+      "title_en": "Linking Ideas",
+      "title_cn": "连接、因果与转折",
+      "scope_cn": "and/or/but/so、because/although、because of/despite、however 等；并列/从属与连接副词结构。",
+      "pitfall_cn": "Because ... so ...、Although ... but ... 不按中文成对套用；because + 句子，because of + 名词结构。",
+      "priority": "通用核心 · ★",
+      "path": "references/knowledge/45-linking-ideas.md",
+      "rule_ids": [
+        "45-R01",
+        "45-R02",
+        "45-R03",
+        "45-R04",
+        "45-R05",
+        "45-R06"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "46",
+      "title_en": "Time Clauses",
+      "title_cn": "时间从句与事件顺序",
+      "scope_cn": "when/while/before/after/until/as soon as 等连接时间关系；主从句配合和表将来。",
+      "pitfall_cn": "I'll call when I arrive，普通将来条件下不写 when I will arrive；与问“什么时候会到”的问句区分。",
+      "priority": "通用核心",
+      "path": "references/knowledge/46-time-clauses.md",
+      "rule_ids": [
+        "46-R01",
+        "46-R02",
+        "46-R03",
+        "46-R04",
+        "46-R05",
+        "46-R06"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "47",
+      "title_en": "Expressing Purpose",
+      "title_cn": "表达目的：为了做什么",
+      "scope_cn": "to/in order to/so as to、so that、for 的不同结构；共同/不同主语与否定目的。",
+      "pitfall_cn": "I went there for buy ... → to buy ...；for + -ing 可说明用途，不能一律代替具体动作目的。",
+      "priority": "通用核心",
+      "path": "references/knowledge/47-expressing-purpose.md",
+      "rule_ids": [
+        "47-R01",
+        "47-R02",
+        "47-R03",
+        "47-R04",
+        "47-R05"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "48",
+      "title_en": "Conditionals",
+      "title_cn": "条件与假设句",
+      "scope_cn": "零、一、二、三条件句及常见混合时间关系，用事实性与时间线理解；基础和进阶不拆成多周。",
+      "pitfall_cn": "If I will have time ... 在普通未来条件中改为 If I have time ...；假设形式不简单等于真实过去。",
+      "priority": "进阶延伸",
+      "path": "references/knowledge/48-conditionals.md",
+      "rule_ids": [
+        "48-R01",
+        "48-R02",
+        "48-R03",
+        "48-R04",
+        "48-R05",
+        "48-R06",
+        "48-R07",
+        "48-R08"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "49",
+      "title_en": "Relative Clauses",
+      "title_cn": "关系从句：说明是哪个及补充信息",
+      "scope_cn": "who/which/that/whose/where；限定/非限定、关系词省略条件及标点。",
+      "pitfall_cn": "the person which ... → who/that ...；the book that I bought it 多余 it；非限定通常不用 that。",
+      "priority": "进阶延伸",
+      "path": "references/knowledge/49-relative-clauses.md",
+      "rule_ids": [
+        "49-R01",
+        "49-R02",
+        "49-R03",
+        "49-R04",
+        "49-R05",
+        "49-R06"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "50",
+      "title_en": "Noun Clauses and Indirect Questions",
+      "title_cn": "名词性从句与间接问句",
+      "scope_cn": "that/what、whether/if 和 WH 从句作句子成分；嵌入问句的陈述语序。",
+      "pitfall_cn": "Do you know where is he? → ... where he is?；What he said ... 不按直接问句倒装。与 05 的直接问句目标不同。",
+      "priority": "进阶延伸",
+      "path": "references/knowledge/50-noun-clauses-and-indirect-questions.md",
+      "rule_ids": [
+        "50-R01",
+        "50-R02",
+        "50-R03",
+        "50-R04",
+        "50-R05",
+        "50-R06"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "51",
+      "title_en": "Reported Speech",
+      "title_cn": "转述别人的话",
+      "scope_cn": "陈述、问句、请求与命令的转述；人称、时间地点、时态回移及不必回移的情况，合为一主题。",
+      "pitfall_cn": "He said me ... → He told me ... / He said ...；She asked where I was，不重复问句倒装。",
+      "priority": "进阶延伸",
+      "path": "references/knowledge/51-reported-speech.md",
+      "rule_ids": [
+        "51-R01",
+        "51-R02",
+        "51-R03",
+        "51-R04",
+        "51-R05",
+        "51-R06",
+        "51-R07"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "52",
+      "title_en": "Wishes, Regrets and Hopes",
+      "title_cn": "愿望、遗憾与希望",
+      "scope_cn": "wish/if only/hope；现在愿望、过去遗憾与对未来的希望；与条件句说明差别。",
+      "pitfall_cn": "I wish I can ... 在相应假设语境用 could；hope 和 wish 不仅是同义词替换。",
+      "priority": "进阶延伸",
+      "path": "references/knowledge/52-wishes-regrets-and-hopes.md",
+      "rule_ids": [
+        "52-R01",
+        "52-R02",
+        "52-R03",
+        "52-R04",
+        "52-R05"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "53",
+      "title_en": "Instructions and Suggestions",
+      "title_cn": "指令、提醒与共同建议",
+      "scope_cn": "祈使句肯否形式、please、Let's、Why don't we/How about 等；按指令或共同建议选择。",
+      "pitfall_cn": "Don't to run → Don't run；Let's going → Let's go；How about + -ing。礼貌请求的情态选择见 42。",
+      "priority": "通用核心",
+      "path": "references/knowledge/53-instructions-and-suggestions.md",
+      "rule_ids": [
+        "53-R01",
+        "53-R02",
+        "53-R03",
+        "53-R04",
+        "53-R05"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "54",
+      "title_en": "Question Tags",
+      "title_cn": "附加问句与核实信息",
+      "scope_cn": "肯否搭配、助动词、人称及常见特殊形式；语调与确认目的。",
+      "pitfall_cn": "She likes it, isn't she? → doesn't she?；不要所有句子结尾都用 isn't it。",
+      "priority": "进阶延伸",
+      "path": "references/knowledge/54-question-tags.md",
+      "rule_ids": [
+        "54-R01",
+        "54-R02",
+        "54-R03",
+        "54-R04",
+        "54-R05",
+        "54-R06"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "55",
+      "title_en": "Short Responses and Agreement",
+      "title_cn": "简短回应、省略与赞同",
+      "scope_cn": "Yes/No 短答、so/neither/nor/either、助动词呼应；否定问句按事实回答。",
+      "pitfall_cn": "I don't like it. — Me too. → Me neither / Neither do I；Yes, I do 回答事实而非照搬中文“对”。",
+      "priority": "通用核心",
+      "path": "references/knowledge/55-short-responses-and-agreement.md",
+      "rule_ids": [
+        "55-R01",
+        "55-R02",
+        "55-R03",
+        "55-R04",
+        "55-R05"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "56",
+      "title_en": "Wants and Preferences",
+      "title_cn": "愿意、喜欢与偏好选择",
+      "scope_cn": "want/would like、prefer/would rather、like doing/to do 的常用表达；邀请中的选择与回应。",
+      "pitfall_cn": "I'd rather to stay → I'd rather stay；prefer A to B；would like 比简单 want 可更委婉。请求功能见 42。",
+      "priority": "进阶延伸",
+      "path": "references/knowledge/56-wants-and-preferences.md",
+      "rule_ids": [
+        "56-R01",
+        "56-R02",
+        "56-R03",
+        "56-R04",
+        "56-R05"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "57",
+      "title_en": "Say, Tell, Speak and Talk",
+      "title_cn": "say/tell/speak/talk：都是“说”，怎么选",
+      "scope_cn": "说内容、告诉对象、说语言及交谈；宾语与介词组合，覆盖必要固定用法。",
+      "pitfall_cn": "say me → tell me / say to me；speak English；不能教成 tell 后永远必须有人，tell the truth 是固定用法。",
+      "priority": "通用核心 · ★",
+      "path": "references/knowledge/57-say-tell-speak-and-talk.md",
+      "rule_ids": [
+        "57-R01",
+        "57-R02",
+        "57-R03",
+        "57-R04",
+        "57-R05"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "58",
+      "title_en": "Borrow and Lend",
+      "title_cn": "borrow/lend：借入与借出",
+      "scope_cn": "从谁借、借给谁、借多久及 keep 的关系；两种视角合为一个主题。",
+      "pitfall_cn": "Can you borrow me a pen? 在标准借出表达中用 lend me；borrow ... from；lend ... to。",
+      "priority": "通用核心 · ★",
+      "path": "references/knowledge/58-borrow-and-lend.md",
+      "rule_ids": [
+        "58-R01",
+        "58-R02",
+        "58-R03",
+        "58-R04",
+        "58-R05"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "59",
+      "title_en": "Come, Go, Bring and Take",
+      "title_cn": "come/go、bring/take：方向与参照点",
+      "scope_cn": "说话者、听话者及约定地点的视角，结合移动与携带；不背成“远离我永远 go”。",
+      "pitfall_cn": "I'm coming 可表示朝听话者所在处去；bring/take 根据参照地点，不按中文“拿”一对一替换。",
+      "priority": "通用核心",
+      "path": "references/knowledge/59-come-go-bring-and-take.md",
+      "rule_ids": [
+        "59-R01",
+        "59-R02",
+        "59-R03",
+        "59-R04",
+        "59-R05"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "60",
+      "title_en": "Common Collocations",
+      "title_cn": "常用词搭配：make/do/take/have 等",
+      "scope_cn": "代表性的动词＋名词词块与自然表达；避免逐字直译；选词机制为一期，不把无限词组当有限总量。",
+      "pitfall_cn": "make homework → do homework；make a mistake；take a photo；不同考试/地区可能存在可接受变体。",
+      "priority": "通用核心 · ★",
+      "path": "references/knowledge/60-common-collocations.md",
+      "rule_ids": [
+        "60-R01",
+        "60-R02",
+        "60-R03",
+        "60-R04",
+        "60-R05",
+        "60-R06"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "61",
+      "title_en": "Word Forms and Word Families",
+      "title_cn": "词形转换与词族",
+      "scope_cn": "同一词族的名词、动词、形容词、副词及常见词缀；根据句中位置与意思选词形。",
+      "pitfall_cn": "She is success → She is successful；词形不是任意加 -ly/-tion。与 27 的修饰对象辨别侧重点不同。",
+      "priority": "进阶延伸",
+      "path": "references/knowledge/61-word-forms-and-word-families.md",
+      "rule_ids": [
+        "61-R01",
+        "61-R02",
+        "61-R03",
+        "61-R04",
+        "61-R05",
+        "61-R06"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "62",
+      "title_en": "Sentences, Punctuation and Contractions",
+      "title_cn": "完整书面句、标点、大写与缩写",
+      "scope_cn": "句子边界、句号/逗号、I 与专名大写、缩写及撇号；所有关系的教学归 11，此处核对书写。",
+      "pitfall_cn": "its/it's、your/you're；两个完整句不能只用逗号粘连；口语自然省略与正式书面残句要区分。",
+      "priority": "通用核心 · ★",
+      "path": "references/knowledge/62-sentences-punctuation-and-contractions.md",
+      "rule_ids": [
+        "62-R01",
+        "62-R02",
+        "62-R03",
+        "62-R04",
+        "62-R05",
+        "62-R06"
+      ],
+      "knowledge_status": "authored"
+    },
+    {
+      "id": "63",
+      "title_en": "Language for Different Situations",
+      "title_cn": "按场合选表达：口语、正式与地区差异",
+      "scope_cn": "聊天、课堂、邮件、报告中的表达尺度；完整/省略表达及英美一致性。地区变体不一概判错。",
+      "pitfall_cn": "正式邮件通常用 Could you ...? 等明确完整表达；本地口语能沟通不代表适合所有书面场合，反之亦然。",
+      "priority": "通用核心",
+      "path": "references/knowledge/63-language-for-different-situations.md",
+      "rule_ids": [
+        "63-R01",
+        "63-R02",
+        "63-R03",
+        "63-R04",
+        "63-R05",
+        "63-R06"
+      ],
+      "knowledge_status": "authored"
+    }
+  ]
+}

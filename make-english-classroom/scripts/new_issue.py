@@ -1,0 +1,29 @@
+"""Create an empty issue, never clone demo pages. Fill the manuscript before preflight."""
+import argparse,datetime,shutil,uuid
+from pathlib import Path
+import sys
+from pathlib import Path
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import ROOT,topic,write
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--topic',type=int,required=True);p.add_argument('--out',required=True)
+    a=p.parse_args();t=topic(a.topic);dest=Path(a.out).resolve()
+    dest.mkdir(parents=True,exist_ok=True)
+    if (dest/'issue.json').exists(): p.error('Existing issue: resume it; do not reset its ID or assets.')
+    for n in ('art','diagrams','output','checkpoints'): (dest/n).mkdir(exist_ok=True)
+    shutil.copy(ROOT/t['path'], dest/'knowledge.md')
+    data={'schema_version':1,'issue_id':str(uuid.uuid4()),'topic_id':t['id'],
+          'created':datetime.date.today().isoformat(),'title':{'en':'','cn':''},'phase':'writing',
+          'knowledge_source':t['path'],'story':{'setting':'','conflict':'','resolution':'','cast':[]},
+          'design':{'signature':'','rationale':'','palette':[]},'history_check':{'ledger_path':'ledger.json','reviewed_issue_ids':[],'novelty_notes':''},
+          'coverage':{r:[] for r in t['rule_ids']},'pages':[],'assets':[],
+          'budget':{'planned_new_images':0,'notes':''},'tasks':[],'answers':[],
+          'review':{'english_only':False,'bilingual':False,'grammar':False,'visual_pages':[], 'notes':''},
+          'over_page_approval':None}
+    write(dest/'issue.json',data)
+    print(dest/'issue.json')
+    print('Write the new bilingual script and free page plan. See references/workflow-and-data.md.')
+
+if __name__=='__main__':main()

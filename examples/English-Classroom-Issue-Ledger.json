@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "issues": [
+    {
+      "issue_id": "demo-open-day",
+      "topic_id": "18",
+      "status": "completed",
+      "title": "The Open Day Surprise",
+      "cast": [
+        {
+          "name": "Mei",
+          "species": "human",
+          "appearance": "original demo girl"
+        },
+        {
+          "name": "Arif",
+          "species": "human",
+          "appearance": "original demo boy"
+        },
+        {
+          "name": "Milo",
+          "species": "cat",
+          "appearance": "original demo cat"
+        }
+      ],
+      "setting": "School open day preparations, hall, garden and reading corner",
+      "conflict": "Milo sleeps instead of helping and then goes missing",
+      "resolution": "The friends find Milo and finish welcoming visitors",
+      "design_signature": "open-day-final-demo-healing-2d",
+      "pdf_library_file_id": "libfile_d0b49c3d76148191a1069593c4ccc664",
+      "story_asset_hashes": {
+        "a-gate.jpg": "d8a852a3c283f051d88574805dfd57df04f30c32c0a66a0faeef65f8bb10ab9b",
+        "c-garden.jpg": "3c42a55209d8b5a469f679c1d268ca5857498bdfc5f4fc8d808324dcaff51a9e",
+        "g-reading.jpg": "7130fa04a3b797ca9b7fa9e7e7b37b7811e37cb37c30b3981966c365ad81ae2f",
+        "b-art.jpg": "dba65308a82e7ffc734156193fbc96ce127e98207f8def325e93bb5a4e36673e",
+        "d-sleep.jpg": "4d6933d8d93af8c0b703bd37c744515a3808aa45f1950c765a0af45887ed0028",
+        "e-search.jpg": "3968068977f4b75fde98f3db82abecaa7fe3d78664fd0dead111672b67ca00b1",
+        "h-welcome.jpg": "369bf631fbcccdab244777f1a3b215ed3c51791ddbdb3c19b858edcce03baa4b",
+        "f-ribbon.jpg": "ee0d9a4b3e4b44d37d73bbda9d64ce0a0f9980def1f8d2d0ac032e00b0c141c7"
+      }
+    }
+  ],
+  "reservations": []
+}

@@ -1,0 +1,100 @@
+# 执行步骤与自由画布数据
+
+这是一条由执行模型自主完成的制作流程，脚本只承担初始化、排版和检查；它不会在没有模型、图像工具或PDF依赖时自行创造一本书。默认一次调用完成，不增加中途样板审批。
+
+## 开始前
+
+1. 在可写工作区创建一期目录，运行`python scripts/new_issue.py --topic 09 --out <目录>`。脚本以自身所在位置定位资源，技能安装后目录改名仍可用。
+2. 读取本期`knowledge.md`，形成规则覆盖表。资料内的栏目不是页面。每个规则的条件、例外和中文中独有的细节，最终必须有意义相同的简单英文；不能只把英文摘要复制后就算双语完整。
+3. 按runtime-state.md取回最新持久记录，保存为本期`ledger.json`。比较实际人物、物种、性格、场景、冲突、结局及构图，而不只是换标题或改设计签名。主角换名不等于新故事。
+4. 写完整新故事、教学文案、对话和练习。正式规则清晰展示，小老师用短口语解决疑惑。不是每条规则都要小老师重复一遍。术语按需解释，不用be、subject等未讲词来缩短基础公式。
+
+## 排版计划先过关
+
+把脚本放进`issue.json`，以794×1123 CSS像素的A4比例画布自由定位。先粗排，再运行`compose.py --draft`实测文字，灰盒用于缺失插画。只有预检和草稿排版都合格后，才生成付费图片。图像生成工具按可用能力选择，严格遵守图像工具的参考图读取和背景透明参数要求。
+
+不能把“内容太多”交给缩小正文解决。先删同义重复、合并双语公式、把解释贴近对象、调整图文比例、控制练习数量、利用准确的图示承载信息；仍不够26页才提出实际取舍与用户决定。
+
+### 顶层字段
+
+| 字段 | 内容 |
+|---|---|
+| `schema_version`, `issue_id`, `topic_id` | 版本1、独立作品UUID、原目录两位编号 |
+| `title` | `en`, `cn` |
+| `story` | `setting`, `conflict`, `resolution`, `cast`；每个角色`name`, `species`, `appearance`，可补性格 |
+| `design` | `signature`具体母题概述、`rationale`阅读安排、`palette`；签名不是造一个新字符串就通过判断 |
+| `history_check` | `ledger_path`, `reviewed_issue_ids`, `novelty_notes`具体差异 |
+| `coverage` | 每个`NN-Rxx`对应实际教学元素ID列表；不只填页码 |
+| `pages` | 按阅读顺序排列的页对象，包含封面及答案 |
+| `assets` | 按布局规划的图片与精确SVG清单 |
+| `budget` | `planned_new_images`与`generate:true`数量一致；`notes`用途及复用决定，不编造工具价格 |
+| `tasks` | `id`, `mode`：meaning/correct/context/create/form等；题目放对应元素 |
+| `answers` | 每题唯一`task_id`, `en`, `cn`；必要时简短理由写进答案，两种语言同义 |
+| `review` | `english_only`, `bilingual`, `grammar`及实际已查看的`visual_pages`页码数组；仅实际完成后改true |
+| `over_page_approval` | 默认null；超页时仅记录用户确切原话`user_message`和明确允许的`max_pages`，不能模型自批 |
+
+### 页面
+
+每页包含`id`, `kind`, `category`, `background`, `layout_intent`, `reading_order`, `elements`。
+
+- kind：cover/story/learning/talk/practice/review/answers。
+- category：封面和故事为null；其他用basics/more/talk/practice/review/answers，对应已固定的直白双语标签。
+- background：本期配色，故事有画面一致性、学习/练习可分类；不要求全部白色，不强制每期相同颜色。
+- reading_order：该页全部元素ID按实际希望阅读顺序列出，不能只在JSON里排好、视觉却引导相反。
+- layout_intent：这页先看哪里、图和句子如何对应、哪段较轻；不能写“同上一页”当规划。
+
+### 通用元素
+
+每个元素有唯一`id`、`type`、`role`、`bbox:[x,y,width,height]`。所有坐标和组合每期另定，不提供固定故事页/知识页模板。
+
+| type | 使用方法 |
+|---|---|
+| text | `en`, `cn`；可写换行、`**加粗**`、`*斜体*`，源词用`*“helping”*`；公式可用`formula`加`cn`说明，不重复同一公式两遍 |
+| teacher | `en`, `cn`全部讲话；`figure_id`指向同页全身小老师image；可选`tail:left/right`；不加小老师/Why标题 |
+| image | `asset_id`；可选`fit:contain/cover`；小老师图设`teacher_identity:true`；调整安全区避免遮脸 |
+| svg | `asset_id`指向本期可编辑SVG；配准确箭头、字母变化、时间或动作关系；知识文字尽量用可提取text元素叠排 |
+| shape | 自由形状底衬，不含知识正文；可设颜色、圆角；不靠堆四方卡片组织整本书 |
+| answers | 仅一个，`columns:2`，自动读取顶层answers；内容与高度实测，一页排下 |
+
+role：title/story/rule/example/teacher/support/chat/question/answers/caption/diagram/art。语义归属明确，小老师讲话只能teacher；知识例句不能为了布局都塞进teacher。每个承担规则的text/teacher/svg加`rule_ids`。题目元素加`task_id`。
+
+可选外观字段：`size:{en,cn}`、`line_height`、`padding`、`radius`、`fill`、`color`、`align`、`z`；封面标题可`cover_font:true`。补充说明可以比主例句小，实际阅读仍要舒服。小组标题用普通文字与低视觉权重，不强制每段再加标题。
+
+一个独立元素示意（不是整页模板）：
+
+```json
+{"id":"rule-negation","type":"text","role":"rule","bbox":[50,240,650,125],
+ "en":"Put not after am, is or are.","cn":"把not放在am、is或are后面。",
+ "rule_ids":["18-R04"],"size":{"en":22,"cn":20}}
+```
+
+### 图片清单
+
+每个asset有`id`, `kind`（story/teacher/teaching/decoration）, `path`, `purpose`, `aspect_ratio`, `generate`布尔。
+故事图额外记录`issue_id`, `scene`, `camera`, `text_safe`。可补`prompt`, `cache_key`, `protected_boxes`, `status`, `source_reference`及已生成工具记录。`text_safe`明确左右/上下的留白与人物安全区，不能只是“有留白”。精确SVG不计图像生成次数。
+
+固定资源路径写`skill:assets/teacher/teacher-open.png`等；本期路径如`art/scene-01.png`相对issue.json。固定教师身份可复用，新姿势按需生成，脸、比例、服装特征一致。Demo故事图不能作为下一期故事资产。
+
+`asset_key.py issue.json scene-01`计算当前作品语义缓存键。只匹配键不等于图片内容合格，还要实际看图。画面变化、角色或镜头变化要更新键；只调整合适图片的排版不重新生图。
+
+## 制作与验收命令
+
+依赖用可用primary runtime安装：`python -m pip install -r <技能目录>/scripts/requirements.txt`。标准库检查无需这些PDF依赖。
+
+```bash
+python <技能目录>/scripts/preflight.py <本期目录>/issue.json
+python <技能目录>/scripts/compose.py <本期目录>/issue.json --draft
+# 草稿无溢出并确认布局后，按计划生成插画并填写真实文件路径。
+python <技能目录>/scripts/compose.py <本期目录>/issue.json
+python <技能目录>/scripts/audit_pdf.py <本期目录>/issue.json <本期目录>/output/English-Classroom.pdf
+```
+
+先看输出的逐页PNG和完整PDF，再填写review，重新运行最终检查。脚本报告缺图、溢出、正文交叠、未审阅等就修正；不能仅改review标志假装检查。draft仅是排版规划，不交给学员。
+
+通用渲染器不是设计判断的替代，也可使用等效HTML/SVG/PDF方案；要提供等效的实际文字行边界报告，完成相同全页检查。不要改Demo专用程序来制造63份换皮作品。
+
+## 保存与恢复
+
+本期目录至少保留issue.json、knowledge.md、图片/SVG、最终PDF、可编辑HTML或等效源文件、审核记录。重要阶段保存源文件检查点；交付PDF和源文件包作为持久用户文件。读取/更新制作记录用可用文件服务和版本校验，不使用未经说明的网络脚本。
+
+若工具不可用，保留已经完成的内容和布局，不声称PDF已完成。恢复时先读本期记录与缓存，避免重复付费。交付只给简短成品说明和PDF链接，内部设计备注留在源文件。
