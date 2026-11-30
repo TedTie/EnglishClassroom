@@ -24,6 +24,6 @@ def main():
           'over_page_approval':None}
     write(dest/'issue.json',data)
     print(dest/'issue.json')
-    print('Write the new bilingual script and free page plan. See references/workflow-and-data.md.')
+    print('Write the new bilingual script and free page plan. Plan actual style/identity image references before generation; see references/workflow-and-data.md and subject-style.md.')
 
 if __name__=='__main__':main()

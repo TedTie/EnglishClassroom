@@ -105,10 +105,47 @@ def check(data,project,final=False):
     require(any(t.get('mode') in ('meaning','correct','context','create') for t in tasks),'Include an understanding or application exercise')
     for a in assets.values():
         require(bool(a.get('purpose') and a.get('aspect_ratio')),f'{a.get("id")}: artwork purpose and ratio needed')
+        if a.get('generate'):
+            aid=a.get('id');subjects=a.get('subject_types',[]);refs=a.get('reference_images',[])
+            valid_subjects=isinstance(subjects,list) and bool(subjects) and all(s in ('human','animal','teacher','none') for s in subjects)
+            require(valid_subjects,f'{aid}: name the actual subject_types for reference selection')
+            if not valid_subjects:subjects=[]
+            valid_refs=isinstance(refs,list) and bool(refs) and all(isinstance(r,dict) and isinstance(r.get('path'),str) and bool(r['path']) and r.get('use') in ('style','identity') for r in refs)
+            require(valid_refs,f'{aid}: actual reference_images with path/use required; text-only generation is not image-guided')
+            if valid_refs:
+                paths={r['path'] for r in refs};styles={r['path'] for r in refs if r['use']=='style'}
+                if 'human' in subjects or 'none' in subjects:require('skill:assets/style-reference.jpg' in styles,f'{aid}: attach the bundled human/overall style image')
+                if 'animal' in subjects:require('skill:assets/animal-style-reference.jpg' in styles,f'{aid}: attach the bundled animal style image')
+                if 'teacher' in subjects:require(any(r['use']=='identity' and r['path'].startswith('skill:assets/teacher/') for r in refs),f'{aid}: new teacher art needs its fixed identity reference')
+                for r in refs:
+                    ref_path=asset_path(project,r)
+                    planned=any(other.get('id')!=aid and other.get('generate') and other.get('path')==r['path'] for other in assets.values())
+                    require(ref_path.is_file() or (not final and r['use']=='identity' and planned),f'{aid}: missing reference image {r["path"]}')
+                    require(r['path']!=a.get('path'),f'{aid}: an image cannot be its own pre-generation identity reference')
+                if final:
+                    record=a.get('generation_record',{})
+                    require(isinstance(record,dict) and bool(record.get('tool')) and isinstance(record.get('reference_images'),list) and all(isinstance(p,str) for p in record['reference_images']) and paths<=set(record['reference_images']),f'{aid}: record the actual reference images submitted to the generation tool')
+                    require(a.get('reference_fidelity_review') is True,f'{aid}: compare actual subject style/identity with references before final acceptance')
         if a.get('kind')=='story':
             require(a.get('issue_id')==data.get('issue_id'),f'{a.get("id")}: story asset belongs to another issue')
             require(bool(a.get('scene') and a.get('camera') and a.get('text_safe')),f'{a.get("id")}: scene/camera/text-safe plan missing')
             require(not a.get('path','').startswith('skill:'),f'{a.get("id")}: do not reuse demo story art')
+    # Planned identity images form generation dependencies; a cycle has no usable first image.
+    dependencies={a.get('id'):[] for a in assets.values() if a.get('generate')}
+    for aid in dependencies:
+        refs=assets[aid].get('reference_images',[])
+        if not isinstance(refs,list):continue
+        for r in refs:
+            if isinstance(r,dict) and r.get('use')=='identity':
+                dependencies[aid].extend(other for other in dependencies if assets[other].get('path')==r.get('path'))
+    done=set();visiting=set()
+    def visit(aid):
+        if aid in visiting:return False
+        if aid in done:return True
+        visiting.add(aid)
+        if not all(visit(other) for other in dependencies[aid]):return False
+        visiting.remove(aid);done.add(aid);return True
+    require(all(visit(aid) for aid in dependencies),'Identity reference dependency cycle: establish a first usable character image')
     if final:
         import hashlib
         story_assets=[a for a in assets.values() if a.get('kind')=='story' and asset_path(project,a).is_file()]

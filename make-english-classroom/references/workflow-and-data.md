@@ -73,9 +73,17 @@ role：title/story/rule/example/teacher/support/chat/question/answers/caption/di
 每个asset有`id`, `kind`（story/teacher/teaching/decoration）, `path`, `purpose`, `aspect_ratio`, `generate`布尔。
 故事图额外记录`issue_id`, `scene`, `camera`, `text_safe`。可补`prompt`, `cache_key`, `protected_boxes`, `status`, `source_reference`及已生成工具记录。`text_safe`明确左右/上下的留白与人物安全区，不能只是“有留白”。精确SVG不计图像生成次数。
 
+每张`generate:true`的图再写`subject_types`（human/animal/teacher/none的实际类型数组），以及`reference_images:[{"path":"skill:assets/style-reference.jpg","use":"style"}]`。动物图附`skill:assets/animal-style-reference.jpg`作为style；小老师新姿势附原teacher图片作为identity；本期角色参照也写identity。生成工具必须实际收到相关图片，路径登记本身不算完成。
+
+同一期身份参照可以先指向另一张已规划图；按依赖顺序先生成并检查参照图，再调用后续图。不要循环引用或引用自己。可直接用本期首张合格场景做角色参照，不固定增加额外立绘。
+
+生成后写`generation_record:{"tool":"实际工具名","reference_images":["实际传入的路径"]}`，实际看图比对通过后才设`reference_fidelity_review:true`。记录要与真实工具调用一致。脚本可核对记录完整性，不能替代对实际画风和身份的目视检查。
+
 固定资源路径写`skill:assets/teacher/teacher-open.png`等；本期路径如`art/scene-01.png`相对issue.json。固定教师身份可复用，新姿势按需生成，脸、比例、服装特征一致。Demo故事图不能作为下一期故事资产。
 
 `asset_key.py issue.json scene-01`计算当前作品语义缓存键。只匹配键不等于图片内容合格，还要实际看图。画面变化、角色或镜头变化要更新键；只调整合适图片的排版不重新生图。
+
+缓存键包含实际参考图的内容摘要。生成前所有参考必须可读取；角色参考改变后，旧键不能误命中。透明PNG、边缘渐隐等只是布局可选手法，不是所有图片的固定导出要求。
 
 ## 制作与验收命令
 
