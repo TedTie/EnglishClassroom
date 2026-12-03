@@ -20,7 +20,7 @@ def main():
           'design':{'signature':'','rationale':'','palette':[]},'history_check':{'ledger_path':'ledger.json','reviewed_issue_ids':[],'novelty_notes':''},
           'coverage':{r:[] for r in t['rule_ids']},'pages':[],'assets':[],
           'budget':{'planned_new_images':0,'notes':''},'tasks':[],'answers':[],
-          'review':{'english_only':False,'bilingual':False,'grammar':False,'visual_pages':[], 'notes':''},
+          'review':{'english_only':False,'bilingual':False,'grammar':False,'visual_pages':[], 'quality_report':'reader-review.json','notes':''},
           'over_page_approval':None}
     write(dest/'issue.json',data)
     print(dest/'issue.json')

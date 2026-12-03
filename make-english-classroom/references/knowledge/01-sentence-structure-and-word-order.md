@@ -65,8 +65,8 @@ Some verbs need a place phrase. English word order is not a word-for-word copy o
 中文：*“我放了书包。”*听的人会问：放哪里呀？英语的put也需要把地方交代清楚。
 English: With *“put”*, the listener still needs a place. *“Put the bag where?”*
 
-中文：hot不是被汤*“热”*到的东西，它是在说明汤怎么样。看意思，就比较容易分清谁在做什么。
-English: *“Hot”* describes the soup. It is not something the soup acts on.
+中文：*“hot”*说的是汤很烫。这里没有谁在做什么，是在说汤怎么样。像*“I am tired”*，也是在说自己的情况。
+English: *“Hot”* tells us what the soup is like. Compare *“I am tired”*: that tells us how I feel.
 
 ## 生活对话
 - A: Where’s my book?

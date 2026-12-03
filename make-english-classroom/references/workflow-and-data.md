@@ -30,7 +30,7 @@
 | `budget` | `planned_new_images`与`generate:true`数量一致；`notes`用途及复用决定，不编造工具价格 |
 | `tasks` | `id`, `mode`：meaning/correct/context/create/form等；题目放对应元素 |
 | `answers` | 每题唯一`task_id`, `en`, `cn`；必要时简短理由写进答案，两种语言同义 |
-| `review` | `english_only`, `bilingual`, `grammar`及实际已查看的`visual_pages`页码数组；仅实际完成后改true |
+| `review` | `english_only`, `bilingual`, `grammar`及实际已查看的`visual_pages`页码数组；`quality_report`为本期内的`reader-review.json`路径。仅实际完成后改true |
 | `over_page_approval` | 默认null；超页时仅记录用户确切原话`user_message`和明确允许的`max_pages`，不能模型自批 |
 
 ### 页面
@@ -94,10 +94,30 @@ python <技能目录>/scripts/preflight.py <本期目录>/issue.json
 python <技能目录>/scripts/compose.py <本期目录>/issue.json --draft
 # 草稿无溢出并确认布局后，按计划生成插画并填写真实文件路径。
 python <技能目录>/scripts/compose.py <本期目录>/issue.json
+python <技能目录>/scripts/audit_pdf.py <本期目录>/issue.json <本期目录>/output/English-Classroom.pdf --draft
+# 看完实际PDF并对照Demo，写reader-review.json，补完review，再执行最终检查。
 python <技能目录>/scripts/audit_pdf.py <本期目录>/issue.json <本期目录>/output/English-Classroom.pdf
 ```
 
-先看输出的逐页PNG和完整PDF，再填写review，重新运行最终检查。脚本报告缺图、溢出、正文交叠、未审阅等就修正；不能仅改review标志假装检查。draft仅是排版规划，不交给学员。
+先看输出的逐页PNG和完整PDF，再填写review，重新运行最终检查。脚本报告缺图、溢出、正文交叠、未审阅等就修正；不能仅改review标志假装检查。`compose.py --draft`会保留缺图占位，不交给学员；`audit_pdf.py --draft`只跳过最终审阅记录要求以便先产生预览，不能作为最终验收。
+
+### 六项简短阅读证据
+
+按`demo-quality.md`读实际成品后，在`review.quality_report`指向的本期JSON文件保存`issue_id`、`pdf_sha256`、`demo_sha256`及`checks`。摘要分别来自实际审阅的最终PDF和技能内`assets/demo-reference.pdf`，用Python hashlib等计算，不能猜填。旧项目修订同样补齐；不得自动给旧成品填pass。
+
+`checks`每项为`focus`、`pages`（本期实际PDF页码）、`demo_pages`（同功能参考页码）、`finding`（实际观察）、`action`（改了什么或为何保留）、`status`。六个focus各一项：`reading_flow`、`visual_teaching`、`teacher_voice`、`language_load`、`knowledge_and_redundancy`、`daily_use_and_practice`。每项一两句即可，不为填表制造问题或新页面。有问题标`revise`并修正，实际复查后才能改`pass`。
+
+一项证据的数据形态示意，不是可直接复制的通过结论：
+
+```json
+{"focus":"visual_teaching","pages":[7],"demo_pages":[8],
+ "finding":"待填写实际看到的关系和阅读障碍",
+ "action":"待填写处理决定及复查结果","status":"revise"}
+```
+
+最终检查阻断缺失、占位、未通过、错误页码或不同版本的证据。PDF改动后要实际复查受影响页及衔接再更新摘要；自动重算摘要不等于复查。审阅格式和哈希只能证明记录完整且版本对应，不能证明判断正确。
+
+审核报告的`reading_hints`列出教师出现页、无教学图片/SVG的知识页、句子色块页和同尺寸故事图页，帮助发现机械重复。它们不是错误或配图配额；用文字、HTML图示、统一构图有教学理由时可以保留，在相关证据里说明。不要为清空这些提示而添图、改坐标或删老师。
 
 通用渲染器不是设计判断的替代，也可使用等效HTML/SVG/PDF方案；要提供等效的实际文字行边界报告，完成相同全页检查。不要改Demo专用程序来制造63份换皮作品。
 

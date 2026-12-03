@@ -7,6 +7,7 @@ if str(Path(__file__).resolve().parent) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import read,write,asset_path
 from preflight import check
+from reader_review import check_reader_review,reading_hints
 
 def main():
     import fitz
@@ -14,6 +15,7 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('issue');p.add_argument('pdf');p.add_argument('--draft',action='store_true');a=p.parse_args()
     ip=Path(a.issue).resolve();pdf=Path(a.pdf).resolve();data=read(ip)
     errors,warnings=check(data,ip.parent,final=not a.draft)
+    if not a.draft:errors.extend(check_reader_review(data,ip.parent,pdf))
     doc=fitz.open(pdf)
     if len(doc)!=len(data['pages']):errors.append('Rendered page count differs from plan')
     if len(doc)>26 and not data.get('over_page_approval'):errors.append('Rendered PDF exceeds 26 without approval')
@@ -59,7 +61,11 @@ def main():
     sheet=Image.new('RGB',(250*4,365*((len(thumbs)+3)//4)),'#d9dfda')
     for i,thumb in enumerate(thumbs):sheet.paste(thumb,((i%4)*250,(i//4)*365))
     sheet.save(out/'contact-sheet.jpg',quality=86)
-    errors=sorted(set(errors));write(pdf.with_suffix('.audit.json'),{'errors':errors,'warnings':warnings,'preview_directory':str(out),'status':'blocked' if errors else 'structural checks passed; human visual reading still required'})
+    errors=sorted(set(errors));write(pdf.with_suffix('.audit.json'),{
+        'errors':errors,'warnings':warnings,'preview_directory':str(out),
+        'reading_hints':reading_hints(data),
+        'reader_evidence':None if a.draft else data.get('review',{}).get('quality_report'),
+        'status':'blocked' if errors else ('mechanical checks passed; reader review still required' if a.draft else 'mechanical checks passed; version-matched model reader review recorded, not independently verified')})
     for e in errors:print('BLOCK:',e)
     for w in warnings:print('REVIEW:',w)
     print(out/'contact-sheet.jpg');print(f'{len(errors)} blockers; inspect every page, not just this sheet')

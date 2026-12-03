@@ -6,6 +6,7 @@ from pathlib import Path
 if str(Path(__file__).resolve().parent) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import ROOT,CATEGORIES,ROLES,DEFAULT_SIZES,read,topic,content,box,asset_path
+from reader_review import check_reader_review
 
 def check(data,project,final=False):
     errors=[];warnings=[]
@@ -165,6 +166,7 @@ def check(data,project,final=False):
         rev=data.get('review',{})
         for key in ('english_only','bilingual','grammar'):require(rev.get(key) is True,f'Final review unfinished: {key}')
         require(set(rev.get('visual_pages',[]))==set(range(1,len(pages)+1)),'Visually inspect every final PDF page and record its page number')
+        errors.extend(check_reader_review(data,project))
     return errors,warnings
 
 def main():
