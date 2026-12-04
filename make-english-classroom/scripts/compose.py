@@ -9,6 +9,7 @@ if str(Path(__file__).resolve().parent) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import ROOT,CATEGORIES,DEFAULT_SIZES,read,write,asset_path
 from preflight import check
+from series_quality import COPYRIGHT_FOOTER
 
 def inline(value):
     value=html.escape(str(value))
@@ -58,6 +59,7 @@ def build(data,project,draft):
                 body='<div class="answer-columns">'+''.join(cols)+'</div>'
             elements.append(f'<div id="{nid}" data-node="{nid}" class="{cl}" style="{style}">{body}</div>')
         footer=f'<div class="footer" data-node="__footer_{pno}">英语小课堂<span>{pno:02}/{len(data["pages"]):02}</span></div>'
+        footer += f'<div class="copyright" data-node="__copyright_{pno}">{html.escape(COPYRIGHT_FOOTER)}</div>'
         pages.append('<section class="page" style="background:'+html.escape(page.get('background','#e8f3f2'),quote=True)+'">'+''.join(elements)+footer+'</section>')
     fonts=ROOT/'assets/fonts'
     css=f'''@font-face{{font-family:EN;src:url('{(fonts/'NunitoSans.ttf').as_uri()}');font-weight:100 900}}
@@ -75,7 +77,7 @@ def build(data,project,draft):
     .tail-left:before{{left:-15px;border-right:15px solid #95b3a2}}.tail-right:before{{right:-15px;border-left:15px solid #95b3a2}}
     .category{{position:absolute;right:44px;top:22px;font-family:CN;font-size:15px;color:#53756e;z-index:8}}
     .category span{{font-family:EN;margin-left:7px;font-size:13px}}.footer{{position:absolute;left:48px;right:48px;bottom:22px;font-size:11px;color:#628178}}
-    .footer span{{float:right}}.answer-columns{{display:flex;gap:30px}}.answer-column{{width:calc((100% - 30px)/2)}}
+    .copyright{{position:absolute;left:48px;right:48px;bottom:9px;font-family:EN,sans-serif;font-size:8.7px;line-height:1.2;color:#546e66;z-index:9}}.footer span{{float:right}}.answer-columns{{display:flex;gap:30px}}.answer-column{{width:calc((100% - 30px)/2)}}
     .answer-item{{break-inside:avoid;margin-bottom:17px}}.answer-item .cn{{margin-top:5px}}.placeholder{{background:#d6dbd9;border:1px dashed #6e827b;width:100%;height:100%;padding:15px;font-size:15px}}
     '''
     # Cover font is an explicit choice of one title element, never a fixed cover layout.
@@ -90,6 +92,7 @@ def geometry(document,data):
     for i in range(1,len(data['pages'])+1):
         byid[f'__category_{i}']={'bbox':[0,0,794,1123]}
         byid[f'__footer_{i}']={'bbox':[0,0,794,1123]}
+        byid[f'__copyright_{i}']={'bbox':[48,1100,698,15]}
     def walk(b,pno,nid=None):
         el=getattr(b,'element',None)
         if el is not None and el.get('data-node'):nid=el.get('data-node')

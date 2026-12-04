@@ -5,6 +5,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from common import ROOT, read
+from series_quality import REFERENCE_FILES, check_series_review, page_refs
 
 FOCUSES = (
     'reading_flow', 'visual_teaching', 'teacher_voice',
@@ -21,7 +22,7 @@ def check_reader_review(data, project, pdf=None):
     errors = []
     value = data.get('review', {}).get('quality_report')
     if not isinstance(value, str) or not value.strip():
-        return ['Missing review.quality_report: compare the actual PDF with Demo and record six reader-review findings']
+        return ['Missing review.quality_report: compare the actual PDF with the approved quality references and record six reader-review findings']
     project = Path(project).resolve()
     path = (project / value).resolve()
     if not path.is_relative_to(project):
@@ -41,9 +42,23 @@ def check_reader_review(data, project, pdf=None):
         errors.append('Reader-review evidence needs the actually reviewed PDF SHA-256')
     elif pdf is not None and digest != sha256(pdf):
         errors.append('Reader-review evidence is stale: inspect the revised PDF before updating its digest')
-    demo = ROOT / 'assets/demo-reference.pdf'
-    if not demo.is_file() or report.get('demo_sha256') != sha256(demo):
-        errors.append('Reader-review evidence must identify the bundled Demo actually compared')
+    if report.get('schema_version') != 2:
+        errors.append('Reader review needs schema_version 2: inspect the formal issue01 baseline and record actual reference choices')
+    digests = report.get('reference_digests', {})
+    if not isinstance(digests, dict):
+        digests = {}
+    used = {case.get('reference_id') for case in report.get('checks', []) if isinstance(case, dict) and isinstance(case.get('reference_id'), str)} if isinstance(report.get('checks'), list) else set()
+    if 'issue01' not in used:
+        errors.append('Compare at least one actual function with the formal issue01 quality baseline')
+    for reference_id in used | {'issue01'}:
+        spec = REFERENCE_FILES.get(reference_id)
+        if spec is None:
+            errors.append('Unknown quality reference: ' + str(reference_id))
+            continue
+        reference = ROOT / spec[0]
+        if not reference.is_file() or digests.get(reference_id) != sha256(reference):
+            errors.append('Reader review must identify the actual quality reference: ' + reference_id)
+    errors.extend(check_series_review(report, data, project))
     checks = report.get('checks')
     if not isinstance(checks, list):
         return errors + ['Reader-review checks must be a list of six concrete findings']
@@ -59,11 +74,12 @@ def check_reader_review(data, project, pdf=None):
         if focus in seen:
             errors.append('Duplicate reader-review focus: ' + focus)
         seen.add(focus)
-        for key, maximum in [('pages', len(data.get('pages', []))), ('demo_pages', 26)]:
-            refs = case.get(key)
-            if not (isinstance(refs, list) and refs and
-                    all(type(n) is int and 1 <= n <= maximum for n in refs)):
-                errors.append(f'{focus}: {key} must identify actual PDF page numbers')
+        if not page_refs(case.get('pages'), len(data.get('pages', []))):
+            errors.append(f'{focus}: pages must identify actual current PDF pages')
+        ref_id = case.get('reference_id')
+        spec = REFERENCE_FILES.get(ref_id) if isinstance(ref_id, str) else None
+        if spec is None or not page_refs(case.get('reference_pages'), spec[1]):
+            errors.append(f'{focus}: reference_id and reference_pages must identify actual quality-reference pages')
         for key in ('finding', 'action'):
             text = case.get(key)
             if not isinstance(text, str) or not text.strip() or re.search(

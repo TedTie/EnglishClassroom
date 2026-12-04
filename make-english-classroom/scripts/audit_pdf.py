@@ -7,6 +7,7 @@ if str(Path(__file__).resolve().parent) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import read,write,asset_path
 from preflight import check
+from series_quality import COPYRIGHT_FOOTER
 from reader_review import check_reader_review,reading_hints
 
 def main():
@@ -17,6 +18,7 @@ def main():
     errors,warnings=check(data,ip.parent,final=not a.draft)
     if not a.draft:errors.extend(check_reader_review(data,ip.parent,pdf))
     doc=fitz.open(pdf)
+    if not a.draft and pdf.stat().st_size>=25_000_000:errors.append('Final PDF must be smaller than 25MB')
     if len(doc)!=len(data['pages']):errors.append('Rendered page count differs from plan')
     if len(doc)>26 and not data.get('over_page_approval'):errors.append('Rendered PDF exceeds 26 without approval')
     geo=pdf.with_suffix('.geometry.json')
@@ -53,6 +55,7 @@ def main():
     thumbs=[]
     for i,page in enumerate(doc,1):
         text=page.get_text()
+        if not a.draft and text.count(COPYRIGHT_FOOTER)!=1:errors.append(f'Page {i}: full copyright footer must appear exactly once')
         if '\ufffd' in text or '\u25a1' in text:errors.append(f'Page {i}: possible missing font glyph')
         if not text.strip():errors.append(f'Page {i}: no extractable learning text')
         pix=page.get_pixmap(matrix=fitz.Matrix(1.2,1.2),alpha=False);pix.save(out/f'{i:02}.png')

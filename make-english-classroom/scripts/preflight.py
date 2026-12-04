@@ -7,9 +7,10 @@ if str(Path(__file__).resolve().parent) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import ROOT,CATEGORIES,ROLES,DEFAULT_SIZES,read,topic,content,box,asset_path
 from reader_review import check_reader_review
+from series_quality import check_series_plan
 
 def check(data,project,final=False):
-    errors=[];warnings=[]
+    errors=check_series_plan(data,project);warnings=[]
     def require(ok,message):
         if not ok:errors.append(message)
     try:t=topic(data.get('topic_id',0))

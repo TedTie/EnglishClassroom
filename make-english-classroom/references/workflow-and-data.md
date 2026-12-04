@@ -22,8 +22,8 @@
 | `schema_version`, `issue_id`, `topic_id` | 版本1、独立作品UUID、原目录两位编号 |
 | `title` | `en`, `cn` |
 | `story` | `setting`, `conflict`, `resolution`, `cast`；每个角色`name`, `species`, `appearance`，可补性格 |
-| `design` | `signature`具体母题概述、`rationale`阅读安排、`palette`；签名不是造一个新字符串就通过判断 |
-| `history_check` | `ledger_path`, `reviewed_issue_ids`, `novelty_notes`具体差异 |
+| `design` | `signature`具体母题概述、`rationale`阅读安排、`palette`，及四项`series_plan`设计决定；签名不是造一个新字符串就通过判断 |
+| `history_check` | `ledger_path`, `reviewed_issue_ids`, `novelty_notes`具体差异，及实际近期作品的`visual_comparison` |
 | `coverage` | 每个`NN-Rxx`对应实际教学元素ID列表；不只填页码 |
 | `pages` | 按阅读顺序排列的页对象，包含封面及答案 |
 | `assets` | 按布局规划的图片与精确SVG清单 |
@@ -89,6 +89,8 @@ role：title/story/rule/example/teacher/support/chat/question/answers/caption/di
 
 依赖用可用primary runtime安装：`python -m pip install -r <技能目录>/scripts/requirements.txt`。标准库检查无需这些PDF依赖。
 
+Windows默认文本编码不是UTF-8时，用`python -X utf8`运行命令。WeasyPrint缺少Pango等原生依赖时，先修复依赖，或使用已可用的Chromium等效渲染并输出实际行边界；不要把缺依赖误写成稿件错误。切换渲染器后重新测量并看实际页面，不能沿用原审核；也不要为迁移环境重导出并覆盖已经认可的参考PDF。
+
 ```bash
 python <技能目录>/scripts/preflight.py <本期目录>/issue.json
 python <技能目录>/scripts/compose.py <本期目录>/issue.json --draft
@@ -103,19 +105,11 @@ python <技能目录>/scripts/audit_pdf.py <本期目录>/issue.json <本期目�
 
 ### 六项简短阅读证据
 
-按`demo-quality.md`读实际成品后，在`review.quality_report`指向的本期JSON文件保存`issue_id`、`pdf_sha256`、`demo_sha256`及`checks`。摘要分别来自实际审阅的最终PDF和技能内`assets/demo-reference.pdf`，用Python hashlib等计算，不能猜填。旧项目修订同样补齐；不得自动给旧成品填pass。
+按`demo-quality.md`及`series-quality.md`读实际成品，在本期`reader-review.json`保存版本2证据。记录当前`issue_id`、最终`pdf_sha256`、实际参考的`reference_digests`和六项`checks`。至少一项实际比较正式`issue01`；其他项按同功能选择`issue01`或`demo`。
 
-`checks`每项为`focus`、`pages`（本期实际PDF页码）、`demo_pages`（同功能参考页码）、`finding`（实际观察）、`action`（改了什么或为何保留）、`status`。六个focus各一项：`reading_flow`、`visual_teaching`、`teacher_voice`、`language_load`、`knowledge_and_redundancy`、`daily_use_and_practice`。每项一两句即可，不为填表制造问题或新页面。有问题标`revise`并修正，实际复查后才能改`pass`。
+每项包含`focus`、本期`pages`、`reference_id`、`reference_pages`、`finding`、`action`及`status`。六个focus仍为`reading_flow`、`visual_teaching`、`teacher_voice`、`language_load`、`knowledge_and_redundancy`、`daily_use_and_practice`。每项一两句，实际阅读后记录，不为填表增加页数。另记录`series_review`的实际跨期观察与处理，结构见本文件末尾。
 
-一项证据的数据形态示意，不是可直接复制的通过结论：
-
-```json
-{"focus":"visual_teaching","pages":[7],"demo_pages":[8],
- "finding":"待填写实际看到的关系和阅读障碍",
- "action":"待填写处理决定及复查结果","status":"revise"}
-```
-
-最终检查阻断缺失、占位、未通过、错误页码或不同版本的证据。PDF改动后要实际复查受影响页及衔接再更新摘要；自动重算摘要不等于复查。审阅格式和哈希只能证明记录完整且版本对应，不能证明判断正确。
+有问题标`revise`并修正，实际复查后才改`pass`。摘要从实际文件计算。旧工程必须实际复查后迁移，不能只重算摘要或自动升级旧pass。记录证明版本和资料齐全，不证明审美判断或真实儿童试读。
 
 审核报告的`reading_hints`列出教师出现页、无教学图片/SVG的知识页、句子色块页和同尺寸故事图页，帮助发现机械重复。它们不是错误或配图配额；用文字、HTML图示、统一构图有教学理由时可以保留，在相关证据里说明。不要为清空这些提示而添图、改坐标或删老师。
 
@@ -126,3 +120,11 @@ python <技能目录>/scripts/audit_pdf.py <本期目录>/issue.json <本期目�
 本期目录至少保留issue.json、knowledge.md、图片/SVG、最终PDF、可编辑HTML或等效源文件、审核记录。重要阶段保存源文件检查点；交付PDF和源文件包作为持久用户文件。读取/更新制作记录用可用文件服务和版本校验，不使用未经说明的网络脚本。
 
 若工具不可用，保留已经完成的内容和布局，不声称PDF已完成。恢复时先读本期记录与缓存，避免重复付费。交付只给简短成品说明和PDF链接，内部设计备注留在源文件。
+
+## 正式系列补充字段
+
+按`series-quality.md`填写`design.series_plan`：`reading_rhythm`、`visual_direction`、`teaching_representation`、`art_direction`各一段短说明。把最近三份已完成作品（排除当前一期）的实际视觉比较放入`history_check.visual_comparison`；每项有`issue_id`、`reference`、`pages`、`finding`、`decision`，不足三份则比较已有作品。保存实际看过的资料，不用虚构的相似率或换名结论。
+
+阅读证据升级为`schema_version:2`。保留六项`focus`及本期`pages`、`finding`、`action`、`status`；每项用`reference_id`（`issue01`或`demo`）和`reference_pages`代替`demo_pages`。顶层`reference_digests`记录实际比较的参考PDF摘要（至少包括`issue01`）；旧`demo_sha256`不能代替正式参考。另加`series_review:{compared_issue_ids,pages,finding,action,status}`，记录对最近作品实际翻阅及本期处理。参考页码必须属于所选参考。旧工程恢复时实际复查后迁移，不能自动把旧pass升级。
+
+制作记录新增`layout_profile`对象，`cover/story/learning/talk/practice`各一句描述实际组织方式，并保存`contact_sheet`引用。全部交付引用与版本必须来自成功保存结果；未保存的新版本不预填数字。默认渲染器加完整版权页脚，其他渲染方式执行同样要求。

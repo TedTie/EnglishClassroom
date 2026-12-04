@@ -6,6 +6,7 @@ from pathlib import Path
 if str(Path(__file__).resolve().parent) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import ROOT,topic,write
+from series_quality import PLAN_KEYS
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--topic',type=int,required=True);p.add_argument('--out',required=True)
@@ -17,7 +18,10 @@ def main():
     data={'schema_version':1,'issue_id':str(uuid.uuid4()),'topic_id':t['id'],
           'created':datetime.date.today().isoformat(),'title':{'en':'','cn':''},'phase':'writing',
           'knowledge_source':t['path'],'story':{'setting':'','conflict':'','resolution':'','cast':[]},
-          'design':{'signature':'','rationale':'','palette':[]},'history_check':{'ledger_path':'ledger.json','reviewed_issue_ids':[],'novelty_notes':''},
+          'design':{'signature':'','rationale':'','palette':[],
+                    'series_plan':{key:'' for key in PLAN_KEYS}},
+          'history_check':{'ledger_path':'ledger.json','reviewed_issue_ids':[],
+                           'novelty_notes':'','visual_comparison':[]},
           'coverage':{r:[] for r in t['rule_ids']},'pages':[],'assets':[],
           'budget':{'planned_new_images':0,'notes':''},'tasks':[],'answers':[],
           'review':{'english_only':False,'bilingual':False,'grammar':False,'visual_pages':[], 'quality_report':'reader-review.json','notes':''},
