@@ -8,6 +8,7 @@
 2. 读取本期`knowledge.md`，形成规则覆盖表。资料内的栏目不是页面。每个规则的条件、例外和中文中独有的细节，最终必须有意义相同的简单英文；不能只把英文摘要复制后就算双语完整。
 3. 按runtime-state.md取回最新持久记录，保存为本期`ledger.json`。比较实际人物、物种、性格、场景、冲突、结局及构图，而不只是换标题或改设计签名。主角换名不等于新故事。
 4. 写完整新故事、教学文案、对话和练习。正式规则清晰展示，小老师用短口语解决疑惑。不是每条规则都要小老师重复一遍。术语按需解释，不用be、subject等未讲词来缩短基础公式。
+5. 按`continuity-and-scope.md`串读脚本，先解决事件、例句、知识和转场之间的因果，再排版。填写`instructional_scope`，区分基础、本期深入和后续预览，不把A1–A2易懂措辞等同于已具备后续语法知识。
 
 ## 排版计划先过关
 
@@ -28,6 +29,7 @@
 | `pages` | 按阅读顺序排列的页对象，包含封面及答案 |
 | `assets` | 按布局规划的图片与精确SVG清单 |
 | `budget` | `planned_new_images`与`generate:true`数量一致；`notes`用途及复用决定，不编造工具价格 |
+| `instructional_scope` | `basic_definition`说明当前主题及先修边界；`in_topic_more_uses`列本期必要深入；`optional_previews`列后续额外例子的`pages/topic_id或topic_ids/content`；`not_tested`列核心不考的后续结构；无预览时列表为空 |
 | `tasks` | `id`, `mode`：meaning/correct/context/create/form等；题目放对应元素 |
 | `answers` | 每题唯一`task_id`, `en`, `cn`；必要时简短理由写进答案，两种语言同义 |
 | `review` | `english_only`, `bilingual`, `grammar`及实际已查看的`visual_pages`页码数组；`quality_report`为本期内的`reader-review.json`路径。仅实际完成后改true |
@@ -42,6 +44,7 @@
 - background：本期配色，故事有画面一致性、学习/练习可分类；不要求全部白色，不强制每期相同颜色。
 - reading_order：该页全部元素ID按实际希望阅读顺序列出，不能只在JSON里排好、视觉却引导相反。
 - layout_intent：这页先看哪里、图和句子如何对应、哪段较轻；不能写“同上一页”当规划。
+- 后续语法预览页另记`learning_role:optional_preview`与`assessment_required:false`，类别只用`more`；不能靠这种页面独占某条必需规则的覆盖。
 
 ### 通用元素
 
@@ -105,9 +108,13 @@ python <技能目录>/scripts/audit_pdf.py <本期目录>/issue.json <本期目�
 
 ### 六项简短阅读证据
 
-按`demo-quality.md`及`series-quality.md`读实际成品，在本期`reader-review.json`保存版本2证据。记录当前`issue_id`、最终`pdf_sha256`、实际参考的`reference_digests`和六项`checks`。至少一项实际比较正式`issue01`；其他项按同功能选择`issue01`或`demo`。
+按`demo-quality.md`、`series-quality.md`及`continuity-and-scope.md`读实际成品，在本期`reader-review.json`保存版本2证据。记录当前`issue_id`、最终`pdf_sha256`、实际参考的`reference_digests`和六项`checks`。`reading_flow`项用`issue02`并实际比较认可第02期；至少另一项比较正式`issue01`，其余按同功能选择`issue01`、`demo`或`issue02`。
 
 每项包含`focus`、本期`pages`、`reference_id`、`reference_pages`、`finding`、`action`及`status`。六个focus仍为`reading_flow`、`visual_teaching`、`teacher_voice`、`language_load`、`knowledge_and_redundancy`、`daily_use_and_practice`。每项一两句，实际阅读后记录，不为填表增加页数。另记录`series_review`的实际跨期观察与处理，结构见本文件末尾。
+
+`reading_flow`项另含`transitions:[{from_page,to_page,bridge}]`，前后必须是实际相邻页；覆盖除封面入口外每次功能变化，允许补记同类别内的关键翻页。bridge写实际内容联系，例如“前页问船是否准备好，后页由Asha回答后拆解这句问法”，不写“自然衔接”。这只验证记录覆盖，不能替代完整串读。
+
+另保存`scope-audit.json:{issue_id,pdf_sha256,pages:[{page,role,decision,optional}]}`；每页一条具体先修判断，optional与计划一致。摘要绑定实际检查的最终PDF。旧工程恢复时如缺少这些证据，先实际复查再迁移；不自动补pass或仅重算摘要。
 
 有问题标`revise`并修正，实际复查后才改`pass`。摘要从实际文件计算。旧工程必须实际复查后迁移，不能只重算摘要或自动升级旧pass。记录证明版本和资料齐全，不证明审美判断或真实儿童试读。
 
@@ -125,6 +132,6 @@ python <技能目录>/scripts/audit_pdf.py <本期目录>/issue.json <本期目�
 
 按`series-quality.md`填写`design.series_plan`：`reading_rhythm`、`visual_direction`、`teaching_representation`、`art_direction`各一段短说明。把最近三份已完成作品（排除当前一期）的实际视觉比较放入`history_check.visual_comparison`；每项有`issue_id`、`reference`、`pages`、`finding`、`decision`，不足三份则比较已有作品。保存实际看过的资料，不用虚构的相似率或换名结论。
 
-阅读证据升级为`schema_version:2`。保留六项`focus`及本期`pages`、`finding`、`action`、`status`；每项用`reference_id`（`issue01`或`demo`）和`reference_pages`代替`demo_pages`。顶层`reference_digests`记录实际比较的参考PDF摘要（至少包括`issue01`）；旧`demo_sha256`不能代替正式参考。另加`series_review:{compared_issue_ids,pages,finding,action,status}`，记录对最近作品实际翻阅及本期处理。参考页码必须属于所选参考。旧工程恢复时实际复查后迁移，不能自动把旧pass升级。
+阅读证据使用`schema_version:2`。保留六项`focus`及本期`pages`、`finding`、`action`、`status`；每项用`reference_id`（`issue01`、`issue02`或`demo`）和`reference_pages`。顶层`reference_digests`记录实际比较的参考PDF摘要（至少包括`issue01`与`issue02`）；旧`demo_sha256`不能代替正式参考。另加`series_review:{compared_issue_ids,pages,finding,action,status}`，记录对最近作品实际翻阅及本期处理。参考页码必须属于所选参考。旧工程恢复时实际复查后迁移，不能自动把旧pass升级。
 
 制作记录新增`layout_profile`对象，`cover/story/learning/talk/practice`各一句描述实际组织方式，并保存`contact_sheet`引用。全部交付引用与版本必须来自成功保存结果；未保存的新版本不预填数字。默认渲染器加完整版权页脚，其他渲染方式执行同样要求。

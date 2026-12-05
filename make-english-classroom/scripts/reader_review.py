@@ -5,7 +5,8 @@ from collections import defaultdict
 from pathlib import Path
 
 from common import ROOT, read
-from series_quality import REFERENCE_FILES, check_series_review, page_refs
+from series_quality import REFERENCE_FILES, check_series_review, page_refs, text
+from instructional_scope import check_scope_audit
 
 FOCUSES = (
     'reading_flow', 'visual_teaching', 'teacher_voice',
@@ -17,9 +18,40 @@ def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def check_transitions(case, data):
+    """Validate adjacent-page evidence coverage; a model must judge the links."""
+    pages = data.get('pages', [])
+    def stage(page):
+        return page.get('category') if page.get('kind') == 'learning' else page.get('kind')
+    expected = {(i, i+1) for i in range(1, len(pages))
+                if pages[i-1].get('kind') != 'cover' and stage(pages[i-1]) != stage(pages[i])}
+    transitions = case.get('transitions')
+    if not isinstance(transitions, list):
+        return ['reading_flow: record actual adjacent functional transitions and their content bridges']
+    errors, seen = [], set()
+    for row in transitions:
+        if not isinstance(row, dict):
+            errors.append('reading_flow: each transition must name two adjacent pages and their bridge')
+            continue
+        a, b = row.get('from_page'), row.get('to_page')
+        if type(a) is not int or type(b) is not int or not (1 <= a < b <= len(pages)) or b != a+1:
+            errors.append('reading_flow: transition pages must be adjacent actual page numbers')
+            continue
+        pair = (a, b)
+        if pair in seen:
+            errors.append('reading_flow: repeated transition evidence')
+        seen.add(pair)
+        if not text(row.get('bridge')) or row['bridge'].strip().lower() in ('自然衔接', 'natural transition', 'same as above'):
+            errors.append(f'reading_flow {a}–{b}: explain the actual character/event/meaning link')
+    missing = expected - seen
+    if missing:
+        errors.append('reading_flow: inspect missing functional transitions: '+', '.join(f'{a}–{b}' for a,b in sorted(missing)))
+    return errors
+
+
 def check_reader_review(data, project, pdf=None):
     """Check evidence structure, references and unresolved findings, not their truth."""
-    errors = []
+    errors = check_scope_audit(data, project, pdf)
     value = data.get('review', {}).get('quality_report')
     if not isinstance(value, str) or not value.strip():
         return ['Missing review.quality_report: compare the actual PDF with the approved quality references and record six reader-review findings']
@@ -77,6 +109,10 @@ def check_reader_review(data, project, pdf=None):
         if not page_refs(case.get('pages'), len(data.get('pages', []))):
             errors.append(f'{focus}: pages must identify actual current PDF pages')
         ref_id = case.get('reference_id')
+        if focus == 'reading_flow':
+            if ref_id != 'issue02':
+                errors.append('reading_flow: compare the approved Issue02 continuity reference')
+            errors.extend(check_transitions(case, data))
         spec = REFERENCE_FILES.get(ref_id) if isinstance(ref_id, str) else None
         if spec is None or not page_refs(case.get('reference_pages'), spec[1]):
             errors.append(f'{focus}: reference_id and reference_pages must identify actual quality-reference pages')

@@ -24,6 +24,8 @@ def main():
                            'novelty_notes':'','visual_comparison':[]},
           'coverage':{r:[] for r in t['rule_ids']},'pages':[],'assets':[],
           'budget':{'planned_new_images':0,'notes':''},'tasks':[],'answers':[],
+          'instructional_scope':{'basic_definition':'','in_topic_more_uses':[],
+                                 'optional_previews':[],'not_tested':[]},
           'review':{'english_only':False,'bilingual':False,'grammar':False,'visual_pages':[], 'quality_report':'reader-review.json','notes':''},
           'over_page_approval':None}
     write(dest/'issue.json',data)

@@ -8,9 +8,11 @@ if str(Path(__file__).resolve().parent) not in sys.path:
 from common import ROOT,CATEGORIES,ROLES,DEFAULT_SIZES,read,topic,content,box,asset_path
 from reader_review import check_reader_review
 from series_quality import check_series_plan
+from instructional_scope import check_scope_plan
 
 def check(data,project,final=False):
     errors=check_series_plan(data,project);warnings=[]
+    scope_errors,optional_pages=check_scope_plan(data);errors.extend(scope_errors)
     def require(ok,message):
         if not ok:errors.append(message)
     try:t=topic(data.get('topic_id',0))
@@ -93,6 +95,8 @@ def check(data,project,final=False):
                 require(bool(f and f.get('type')=='image' and f.get('teacher_identity')),f'{node.get("id")}: bubble needs a linked teacher identity figure on the same page')
                 if f:require(assets.get(f.get('asset_id'),{}).get('kind')=='teacher',f'{node.get("id")}: linked figure asset must be the fixed teacher identity')
     required=set(t['rule_ids']);coverage=data.get('coverage',{})
+    core_rules={r for n,node in node_by_id.values() if n not in optional_pages for r in node.get('rule_ids',[])}
+    require(required<=core_rules,'Required rules cannot be taught only in optional previews: '+', '.join(sorted(required-core_rules)))
     require(required<=rule_nodes,'Some required rules are absent from teaching elements: '+', '.join(sorted(required-rule_nodes)))
     for rule in required:
         refs=coverage.get(rule,[])

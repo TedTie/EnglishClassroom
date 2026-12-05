@@ -4,7 +4,8 @@ import re
 from common import read
 
 COPYRIGHT_FOOTER = '© Teacher Teddy · For educational use only. Not for sale.'
-REFERENCE_FILES = {'issue01': ('assets/issue01-final-reference.pdf', 24),
+REFERENCE_FILES = {'issue02': ('assets/issue02-final-reference.pdf', 24),
+                   'issue01': ('assets/issue01-final-reference.pdf', 24),
                    'demo': ('assets/demo-reference.pdf', 26)}
 PLAN_KEYS = ('reading_rhythm', 'visual_direction', 'teaching_representation', 'art_direction')
 
